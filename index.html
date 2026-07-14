@@ -1,10 +1,11 @@
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Complete Sentences | Grammar Readiness Lab</title>
-  <style>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Complete Sentences | Grammar Readiness Lab</title>
+<style>
     :root {
       --paper: #f7f0e5;
       --paper-soft: #fbf7ef;
@@ -413,299 +414,454 @@
       section.card { page-break-inside: avoid; margin-bottom: 18px; }
       .feedback-box { display: block; }
     }
-  </style>
+  
+
+    .print-worksheet {
+      display: none;
+    }
+
+    @media print {
+      @page {
+        size: letter;
+        margin: 0.55in;
+      }
+
+      html, body {
+        background: white !important;
+        color: #111 !important;
+        font-family: Arial, Helvetica, sans-serif !important;
+        font-size: 10.5pt !important;
+        line-height: 1.35 !important;
+      }
+
+      body > * {
+        display: none !important;
+      }
+
+      .page-shell {
+        display: block !important;
+        width: 100% !important;
+        margin: 0 !important;
+      }
+
+      .page-shell > * {
+        display: none !important;
+      }
+
+      #printWorksheet {
+        display: block !important;
+        width: 100% !important;
+        color: #111 !important;
+      }
+
+      #printWorksheet * {
+        color: #111 !important;
+        box-shadow: none !important;
+        background: transparent !important;
+      }
+
+      .print-header {
+        border-bottom: 2px solid #222;
+        padding-bottom: 10px;
+        margin-bottom: 14px;
+      }
+
+      .print-kicker {
+        margin: 0 0 4px;
+        font-size: 9pt;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: .09em;
+      }
+
+      .print-header h1 {
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 22pt !important;
+        margin: 0 0 10px;
+        letter-spacing: 0;
+      }
+
+      .student-line {
+        display: flex;
+        justify-content: space-between;
+        gap: 24px;
+        font-size: 10pt;
+      }
+
+      .print-part {
+        display: block !important;
+        margin: 0 0 14px;
+        padding: 0;
+        break-inside: avoid;
+      }
+
+      .print-part h2 {
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 14pt !important;
+        margin: 0 0 7px;
+        padding-bottom: 3px;
+        border-bottom: 1px solid #777;
+      }
+
+      .print-part h3 {
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 10.5pt !important;
+        margin: 0 0 4px;
+      }
+
+      .print-response {
+        margin: 0 0 10px;
+        break-inside: avoid;
+      }
+
+      .print-response p {
+        margin: 3px 0;
+      }
+
+      .classification-row {
+        display: grid !important;
+        grid-template-columns: 90px 1fr;
+        gap: 8px;
+        padding: 4px 0;
+        border-bottom: 1px dotted #aaa;
+      }
+
+      .classification-row:last-child {
+        border-bottom: 0;
+      }
+
+      .print-paragraph,
+      .lined-response {
+        border: 1px solid #777;
+        padding: 8px 10px;
+        white-space: pre-wrap;
+        min-height: 28px;
+        page-break-inside: auto;
+      }
+
+      .print-paragraph {
+        text-align: left;
+      }
+
+      .lined-response:empty::after,
+      .print-paragraph:empty::after {
+        content: "Not completed";
+        color: #666 !important;
+        font-style: italic;
+      }
+
+      .optional-print {
+        display: block !important;
+      }
+
+      .optional-print.empty {
+        display: none !important;
+      }
+    }
+</style>
 </head>
 <body>
-  <a class="skip-link" href="#main-content">Skip to main content</a>
-
-  <div class="page-shell">
-    <header class="hero">
-      <div class="hero-card">
-        <div class="time-box">
-          <span>Estimated time</span>
-          <span>20–30 minutes</span>
-        </div>
-        <p class="kicker">Grammar Readiness Lab</p>
-        <h1>Building Complete Sentences</h1>
-        <p>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<div class="page-shell">
+<header class="hero">
+<div class="hero-card">
+<div class="time-box">
+<span>Estimated time</span>
+<span>20–30 minutes</span>
+</div>
+<p class="kicker">Grammar Readiness Lab</p>
+<h1>Building Complete Sentences</h1>
+<p>
           Practice recognizing complete sentences, fragments, comma splices, and fused sentences.
           Then revise a short paragraph and build a submission you can paste into Canvas.
         </p>
-        <div class="hero-actions">
-          <a class="button primary" href="#step-1">Start the activity</a>
-          <a class="button secondary" href="#step-5">Check a paragraph</a>
-          <button class="button secondary" type="button" onclick="window.print()">Print / Save as PDF</button>
-        </div>
-      </div>
-    </header>
-
-    <div class="layout">
-      <nav class="side-nav" aria-label="Activity steps">
-        <h2>Activity steps</h2>
-        <a href="#step-1">1. Complete sentences</a>
-        <a href="#step-2">2. Find the subject and verb</a>
-        <a href="#step-3">3. Identify the problem</a>
-        <a href="#step-4">4. Choose the clearest fix</a>
-        <a href="#step-5">5. Edit a paragraph</a>
-        <a href="#step-6">6. Build submission</a>
-
-        <div class="status-card">
-          <strong>Activity progress</strong>
-          <div id="progressText">Step 1 of 6</div>
-          <div class="progress-bar" aria-hidden="true">
-            <div class="progress-fill" id="progressFill"></div>
-          </div>
-        </div>
-      </nav>
-
-      <main id="main-content">
-        <section class="card activity-step" id="step-1" data-step="1">
-          <span class="label">Step 1</span>
-          <h2>What makes a complete sentence?</h2>
-          <p class="section-intro">
+<div class="hero-actions">
+<a class="button primary" href="#step-1">Start the activity</a>
+<a class="button secondary" href="#step-5">Check a paragraph</a>
+<button class="button secondary" onclick="prepPrint()" type="button">Print / Save as PDF</button>
+</div>
+</div>
+</header>
+<div class="layout">
+<nav aria-label="Activity steps" class="side-nav">
+<h2>Activity steps</h2>
+<a href="#step-1">1. Complete sentences</a>
+<a href="#step-2">2. Find the subject and verb</a>
+<a href="#step-3">3. Identify the problem</a>
+<a href="#step-4">4. Choose the clearest fix</a>
+<a href="#step-5">5. Edit a paragraph</a>
+<a href="#step-6">6. Build submission</a>
+<div class="status-card">
+<strong>Activity progress</strong>
+<div id="progressText">Step 1 of 6</div>
+<div aria-hidden="true" class="progress-bar">
+<div class="progress-fill" id="progressFill"></div>
+</div>
+</div>
+</nav>
+<main id="main-content">
+<section class="card activity-step" data-step="1" id="step-1">
+<span class="label">Step 1</span>
+<h2>What makes a complete sentence?</h2>
+<p class="section-intro">
             A complete sentence does more than contain words that sound related. It gives the reader a complete idea.
           </p>
-
-          <div class="note-box">
-            <strong>A complete sentence usually has:</strong>
-            <ul>
-              <li>a subject: who or what the sentence is about</li>
-              <li>a verb: what the subject does or is</li>
-              <li>a complete idea that can stand on its own</li>
-            </ul>
+<div class="note-box">
+<strong>A complete sentence usually has:</strong>
+<ul>
+<li>a subject: who or what the sentence is about</li>
+<li>a verb: what the subject does or is</li>
+<li>a complete idea that can stand on its own</li>
+</ul>
+</div>
+<div class="example-grid">
+<div class="mini-card">
+<h3>Complete sentence</h3>
+<p>The reader is not left waiting for the rest of the idea.</p>
+<div class="example">The tutoring center stays open until seven.</div>
+</div>
+<div class="mini-card">
+<h3>Fragment</h3>
+<p>A fragment is an incomplete piece of a sentence.</p>
+<div class="example">Because the tutoring center stays open until seven.</div>
+</div>
+<div class="mini-card">
+<h3>Fused sentence</h3>
+<p>Two complete ideas are pushed together without punctuation.</p>
+<div class="example">The tutoring center stays open until seven many students visit after work.</div>
+</div>
+<div class="mini-card">
+<h3>Comma splice</h3>
+<p>Two complete ideas are joined with only a comma.</p>
+<div class="example">The tutoring center stays open until seven, many students visit after work.</div>
+</div>
+</div>
+<div class="voice-box">
+<strong>Remember:</strong> A sentence is not incorrect just because it is long. The question is whether its ideas are complete and joined clearly.
           </div>
-
-          <div class="example-grid">
-            <div class="mini-card">
-              <h3>Complete sentence</h3>
-              <p>The reader is not left waiting for the rest of the idea.</p>
-              <div class="example">The tutoring center stays open until seven.</div>
-            </div>
-            <div class="mini-card">
-              <h3>Fragment</h3>
-              <p>A fragment is an incomplete piece of a sentence.</p>
-              <div class="example">Because the tutoring center stays open until seven.</div>
-            </div>
-            <div class="mini-card">
-              <h3>Fused sentence</h3>
-              <p>Two complete ideas are pushed together without punctuation.</p>
-              <div class="example">The tutoring center stays open until seven many students visit after work.</div>
-            </div>
-            <div class="mini-card">
-              <h3>Comma splice</h3>
-              <p>Two complete ideas are joined with only a comma.</p>
-              <div class="example">The tutoring center stays open until seven, many students visit after work.</div>
-            </div>
-          </div>
-
-          <div class="voice-box">
-            <strong>Remember:</strong> A sentence is not incorrect just because it is long. The question is whether its ideas are complete and joined clearly.
-          </div>
-        </section>
-
-        <section class="card activity-step" id="step-2" data-step="2">
-          <span class="label">Step 2</span>
-          <h2>Find the subject and verb</h2>
-          <p class="section-intro">
+</section>
+<section class="card activity-step" data-step="2" id="step-2">
+<span class="label">Step 2</span>
+<h2>Find the subject and verb</h2>
+<p class="section-intro">
             Identifying the subject and verb can help you decide whether a group of words is a complete sentence.
           </p>
-
-          <div class="question-card">
-            <h3>Practice 1</h3>
-            <div class="example">The campus library provides quiet study rooms.</div>
-
-            <fieldset>
-              <legend>What is the subject?</legend>
-              <label class="choice"><input type="radio" name="subject1" value="library"> The campus library</label>
-              <label class="choice"><input type="radio" name="subject1" value="rooms"> quiet study rooms</label>
-              <label class="choice"><input type="radio" name="subject1" value="provides"> provides</label>
-            </fieldset>
-
-            <fieldset>
-              <legend>What is the verb?</legend>
-              <label class="choice"><input type="radio" name="verb1" value="library"> library</label>
-              <label class="choice"><input type="radio" name="verb1" value="provides"> provides</label>
-              <label class="choice"><input type="radio" name="verb1" value="rooms"> rooms</label>
-            </fieldset>
-
-            <button class="button light-button" type="button" onclick="checkSubjectVerb()">Check this answer</button>
-            <div class="feedback-box" id="subjectVerbFeedback" aria-live="polite"></div>
-          </div>
-        </section>
-
-        <section class="card activity-step" id="step-3" data-step="3">
-          <span class="label">Step 3</span>
-          <h2>Identify the sentence-boundary problem</h2>
-          <p class="section-intro">
+<div class="question-card">
+<h3>Practice 1</h3>
+<div class="example">The campus library provides quiet study rooms.</div>
+<fieldset>
+<legend>What is the subject?</legend>
+<label class="choice"><input name="subject1" type="radio" value="library"/> The campus library</label>
+<label class="choice"><input name="subject1" type="radio" value="rooms"/> quiet study rooms</label>
+<label class="choice"><input name="subject1" type="radio" value="provides"/> provides</label>
+</fieldset>
+<fieldset>
+<legend>What is the verb?</legend>
+<label class="choice"><input name="verb1" type="radio" value="library"/> library</label>
+<label class="choice"><input name="verb1" type="radio" value="provides"/> provides</label>
+<label class="choice"><input name="verb1" type="radio" value="rooms"/> rooms</label>
+</fieldset>
+<button class="button light-button" onclick="checkSubjectVerb()" type="button">Check this answer</button>
+<div aria-live="polite" class="feedback-box" id="subjectVerbFeedback"></div>
+</div>
+</section>
+<section class="card activity-step" data-step="3" id="step-3">
+<span class="label">Step 3</span>
+<h2>Identify the sentence-boundary problem</h2>
+<p class="section-intro">
             Classify each example. You may check your answer before moving to the next question.
           </p>
-
-          <div class="question-card">
-            <h3>Sentence 1</h3>
-            <div class="example">Although the course required weekly discussion posts.</div>
-            <fieldset>
-              <legend>How would you classify this example?</legend>
-              <label class="choice"><input type="radio" name="class1" value="complete"> Complete sentence</label>
-              <label class="choice"><input type="radio" name="class1" value="fragment"> Fragment</label>
-              <label class="choice"><input type="radio" name="class1" value="comma"> Comma splice</label>
-              <label class="choice"><input type="radio" name="class1" value="fused"> Fused sentence</label>
-            </fieldset>
-            <button class="button light-button" type="button" onclick="checkClassify(1,'fragment')">Check this answer</button>
-            <div class="feedback-box" id="classFeedback1" aria-live="polite"></div>
-          </div>
-
-          <div class="question-card">
-            <h3>Sentence 2</h3>
-            <div class="example">Jordan opened the assignment instructions, the due date had already passed.</div>
-            <fieldset>
-              <legend>How would you classify this example?</legend>
-              <label class="choice"><input type="radio" name="class2" value="complete"> Complete sentence</label>
-              <label class="choice"><input type="radio" name="class2" value="fragment"> Fragment</label>
-              <label class="choice"><input type="radio" name="class2" value="comma"> Comma splice</label>
-              <label class="choice"><input type="radio" name="class2" value="fused"> Fused sentence</label>
-            </fieldset>
-            <button class="button light-button" type="button" onclick="checkClassify(2,'comma')">Check this answer</button>
-            <div class="feedback-box" id="classFeedback2" aria-live="polite"></div>
-          </div>
-
-          <div class="question-card">
-            <h3>Sentence 3</h3>
-            <div class="example">The bus arrived late several students missed the beginning of class.</div>
-            <fieldset>
-              <legend>How would you classify this example?</legend>
-              <label class="choice"><input type="radio" name="class3" value="complete"> Complete sentence</label>
-              <label class="choice"><input type="radio" name="class3" value="fragment"> Fragment</label>
-              <label class="choice"><input type="radio" name="class3" value="comma"> Comma splice</label>
-              <label class="choice"><input type="radio" name="class3" value="fused"> Fused sentence</label>
-            </fieldset>
-            <button class="button light-button" type="button" onclick="checkClassify(3,'fused')">Check this answer</button>
-            <div class="feedback-box" id="classFeedback3" aria-live="polite"></div>
-          </div>
-
-          <div class="question-card">
-            <h3>Sentence 4</h3>
-            <div class="example">The financial aid office emailed the updated form.</div>
-            <fieldset>
-              <legend>How would you classify this example?</legend>
-              <label class="choice"><input type="radio" name="class4" value="complete"> Complete sentence</label>
-              <label class="choice"><input type="radio" name="class4" value="fragment"> Fragment</label>
-              <label class="choice"><input type="radio" name="class4" value="comma"> Comma splice</label>
-              <label class="choice"><input type="radio" name="class4" value="fused"> Fused sentence</label>
-            </fieldset>
-            <button class="button light-button" type="button" onclick="checkClassify(4,'complete')">Check this answer</button>
-            <div class="feedback-box" id="classFeedback4" aria-live="polite"></div>
-          </div>
-        </section>
-
-        <section class="card activity-step" id="step-4" data-step="4">
-          <span class="label">Step 4</span>
-          <h2>Choose the clearest fix</h2>
-          <p class="section-intro">
+<div class="question-card">
+<h3>Sentence 1</h3>
+<div class="example">Although the course required weekly discussion posts.</div>
+<fieldset>
+<legend>How would you classify this example?</legend>
+<label class="choice"><input name="class1" type="radio" value="complete"/> Complete sentence</label>
+<label class="choice"><input name="class1" type="radio" value="fragment"/> Fragment</label>
+<label class="choice"><input name="class1" type="radio" value="comma"/> Comma splice</label>
+<label class="choice"><input name="class1" type="radio" value="fused"/> Fused sentence</label>
+</fieldset>
+<button class="button light-button" onclick="checkClassify(1,'fragment')" type="button">Check this answer</button>
+<div aria-live="polite" class="feedback-box" id="classFeedback1"></div>
+</div>
+<div class="question-card">
+<h3>Sentence 2</h3>
+<div class="example">Jordan opened the assignment instructions, the due date had already passed.</div>
+<fieldset>
+<legend>How would you classify this example?</legend>
+<label class="choice"><input name="class2" type="radio" value="complete"/> Complete sentence</label>
+<label class="choice"><input name="class2" type="radio" value="fragment"/> Fragment</label>
+<label class="choice"><input name="class2" type="radio" value="comma"/> Comma splice</label>
+<label class="choice"><input name="class2" type="radio" value="fused"/> Fused sentence</label>
+</fieldset>
+<button class="button light-button" onclick="checkClassify(2,'comma')" type="button">Check this answer</button>
+<div aria-live="polite" class="feedback-box" id="classFeedback2"></div>
+</div>
+<div class="question-card">
+<h3>Sentence 3</h3>
+<div class="example">The bus arrived late several students missed the beginning of class.</div>
+<fieldset>
+<legend>How would you classify this example?</legend>
+<label class="choice"><input name="class3" type="radio" value="complete"/> Complete sentence</label>
+<label class="choice"><input name="class3" type="radio" value="fragment"/> Fragment</label>
+<label class="choice"><input name="class3" type="radio" value="comma"/> Comma splice</label>
+<label class="choice"><input name="class3" type="radio" value="fused"/> Fused sentence</label>
+</fieldset>
+<button class="button light-button" onclick="checkClassify(3,'fused')" type="button">Check this answer</button>
+<div aria-live="polite" class="feedback-box" id="classFeedback3"></div>
+</div>
+<div class="question-card">
+<h3>Sentence 4</h3>
+<div class="example">The financial aid office emailed the updated form.</div>
+<fieldset>
+<legend>How would you classify this example?</legend>
+<label class="choice"><input name="class4" type="radio" value="complete"/> Complete sentence</label>
+<label class="choice"><input name="class4" type="radio" value="fragment"/> Fragment</label>
+<label class="choice"><input name="class4" type="radio" value="comma"/> Comma splice</label>
+<label class="choice"><input name="class4" type="radio" value="fused"/> Fused sentence</label>
+</fieldset>
+<button class="button light-button" onclick="checkClassify(4,'complete')" type="button">Check this answer</button>
+<div aria-live="polite" class="feedback-box" id="classFeedback4"></div>
+</div>
+</section>
+<section class="card activity-step" data-step="4" id="step-4">
+<span class="label">Step 4</span>
+<h2>Choose the clearest fix</h2>
+<p class="section-intro">
             More than one revision can be grammatical, but the best choice should clearly show how the ideas relate.
           </p>
-
-          <div class="question-card">
-            <h3>Meaning practice 1</h3>
-            <span class="label">Contrast</span>
-            <p><strong>Original sentence:</strong></p>
-            <div class="example">The class was difficult, Maya continued attending tutoring.</div>
-            <fieldset>
-              <legend>Which fix shows the contrast most clearly?</legend>
-              <label class="choice"><input type="radio" name="meaning1" value="a"> A. The class was difficult. Maya continued attending tutoring.</label>
-              <label class="choice"><input type="radio" name="meaning1" value="b"> B. The class was difficult, but Maya continued attending tutoring.</label>
-              <label class="choice"><input type="radio" name="meaning1" value="c"> C. Because the class was difficult, Maya continued attending tutoring.</label>
-            </fieldset>
-            <label class="form-label" for="why1">Why did you choose that version?</label>
-            <textarea id="why1" placeholder="Explain what the connecting word or punctuation shows."></textarea>
-            <button class="button light-button" type="button" onclick="checkMeaning(1,'b')">Check this answer</button>
-            <div class="feedback-box" id="meaningFeedback1" aria-live="polite"></div>
-          </div>
-
-          <div class="question-card">
-            <h3>Meaning practice 2</h3>
-            <span class="label">Cause and effect</span>
-            <p><strong>Original sentence:</strong></p>
-            <div class="example">The bus was delayed several students arrived late.</div>
-            <fieldset>
-              <legend>Which fix shows cause and effect most clearly?</legend>
-              <label class="choice"><input type="radio" name="meaning2" value="a"> A. The bus was delayed. Several students arrived late.</label>
-              <label class="choice"><input type="radio" name="meaning2" value="b"> B. The bus was delayed, and several students arrived late.</label>
-              <label class="choice"><input type="radio" name="meaning2" value="c"> C. Because the bus was delayed, several students arrived late.</label>
-            </fieldset>
-            <label class="form-label" for="why2">Why did you choose that version?</label>
-            <textarea id="why2" placeholder="Explain how the revision shows the relationship between the ideas."></textarea>
-            <button class="button light-button" type="button" onclick="checkMeaning(2,'c')">Check this answer</button>
-            <div class="feedback-box" id="meaningFeedback2" aria-live="polite"></div>
-          </div>
-        </section>
-
-        <section class="card activity-step" id="step-5" data-step="5">
-          <span class="label">Step 5</span>
-          <h2>Edit a short paragraph</h2>
-          <p class="section-intro">
+<div class="question-card">
+<h3>Meaning practice 1</h3>
+<span class="label">Contrast</span>
+<p><strong>Original sentence:</strong></p>
+<div class="example">The class was difficult, Maya continued attending tutoring.</div>
+<fieldset>
+<legend>Which fix shows the contrast most clearly?</legend>
+<label class="choice"><input name="meaning1" type="radio" value="a"/> A. The class was difficult. Maya continued attending tutoring.</label>
+<label class="choice"><input name="meaning1" type="radio" value="b"/> B. The class was difficult, but Maya continued attending tutoring.</label>
+<label class="choice"><input name="meaning1" type="radio" value="c"/> C. Because the class was difficult, Maya continued attending tutoring.</label>
+</fieldset>
+<label class="form-label" for="why1">Why did you choose that version?</label>
+<textarea id="why1" placeholder="Explain what the connecting word or punctuation shows."></textarea>
+<button class="button light-button" onclick="checkMeaning(1,'b')" type="button">Check this answer</button>
+<div aria-live="polite" class="feedback-box" id="meaningFeedback1"></div>
+</div>
+<div class="question-card">
+<h3>Meaning practice 2</h3>
+<span class="label">Cause and effect</span>
+<p><strong>Original sentence:</strong></p>
+<div class="example">The bus was delayed several students arrived late.</div>
+<fieldset>
+<legend>Which fix shows cause and effect most clearly?</legend>
+<label class="choice"><input name="meaning2" type="radio" value="a"/> A. The bus was delayed. Several students arrived late.</label>
+<label class="choice"><input name="meaning2" type="radio" value="b"/> B. The bus was delayed, and several students arrived late.</label>
+<label class="choice"><input name="meaning2" type="radio" value="c"/> C. Because the bus was delayed, several students arrived late.</label>
+</fieldset>
+<label class="form-label" for="why2">Why did you choose that version?</label>
+<textarea id="why2" placeholder="Explain how the revision shows the relationship between the ideas."></textarea>
+<button class="button light-button" onclick="checkMeaning(2,'c')" type="button">Check this answer</button>
+<div aria-live="polite" class="feedback-box" id="meaningFeedback2"></div>
+</div>
+</section>
+<section class="card activity-step" data-step="5" id="step-5">
+<span class="label">Step 5</span>
+<h2>Edit a short paragraph</h2>
+<p class="section-intro">
             The paragraph below contains fragments, comma splices, and fused sentences. Rewrite it so each sentence is complete and the connections between ideas are clear.
           </p>
-
-          <div class="note-box">
-            <strong>Paragraph to revise:</strong>
-            <p>
+<div class="note-box">
+<strong>Paragraph to revise:</strong>
+<p>
               College students manage many competing responsibilities. Such as employment, family obligations,
               transportation, and coursework. These responsibilities can make completing assignments difficult,
               students may need to create a weekly schedule. A schedule cannot eliminate every problem it can help
               students plan ahead. Because planning makes deadlines easier to see.
             </p>
+</div>
+<label class="form-label" for="revisedParagraph">Your revised paragraph</label>
+<textarea class="paragraph-box" id="revisedParagraph" placeholder="Rewrite the paragraph here."></textarea>
+<label class="form-label" for="revisionExplanation">Name at least two changes you made and explain why.</label>
+<textarea id="revisionExplanation" placeholder="Example: I connected the fragment to the sentence before it because..."></textarea>
+<div class="action-row">
+<button class="button light-button" onclick="checkParagraph()" type="button">Review my response</button>
+<button class="button ghost-button" onclick="clearParagraph()" type="button">Clear</button>
+</div>
+<div aria-live="polite" class="feedback-box" id="paragraphFeedback"></div>
+<div class="voice-box">
+<strong>Optional:</strong> After finishing the prepared paragraph, paste a paragraph from any class and look for the same four sentence types.
           </div>
-
-          <label class="form-label" for="revisedParagraph">Your revised paragraph</label>
-          <textarea class="paragraph-box" id="revisedParagraph" placeholder="Rewrite the paragraph here."></textarea>
-
-          <label class="form-label" for="revisionExplanation">Name at least two changes you made and explain why.</label>
-          <textarea id="revisionExplanation" placeholder="Example: I connected the fragment to the sentence before it because..."></textarea>
-
-          <div class="action-row">
-            <button class="button light-button" type="button" onclick="checkParagraph()">Review my response</button>
-            <button class="button ghost-button" type="button" onclick="clearParagraph()">Clear</button>
-          </div>
-          <div class="feedback-box" id="paragraphFeedback" aria-live="polite"></div>
-
-          <div class="voice-box">
-            <strong>Optional:</strong> After finishing the prepared paragraph, paste a paragraph from any class and look for the same four sentence types.
-          </div>
-
-          <label class="form-label" for="ownParagraph">Optional paragraph from your own writing</label>
-          <textarea class="paragraph-box" id="ownParagraph" placeholder="You may paste an essay paragraph, discussion post, email, application, or other writing here."></textarea>
-        </section>
-
-        <section class="card activity-step" id="step-6" data-step="6">
-          <span class="label">Step 6</span>
-          <h2>Build my submission</h2>
-          <p class="section-intro">
+<label class="form-label" for="ownParagraph">Optional paragraph from your own writing</label>
+<textarea class="paragraph-box" id="ownParagraph" placeholder="You may paste an essay paragraph, discussion post, email, application, or other writing here."></textarea>
+</section>
+<section class="card activity-step" data-step="6" id="step-6">
+<span class="label">Step 6</span>
+<h2>Build my submission</h2>
+<p class="section-intro">
             When you are finished, build your submission. Copy and paste it into Canvas, or print and save this page as a PDF.
           </p>
-
-          <label class="form-label" for="reflection">Which sentence-boundary problem is hardest for you to recognize, and what will you look for next time?</label>
-          <textarea id="reflection" placeholder="Write a brief reflection."></textarea>
-
-          <div class="action-row">
-            <button class="button primary" type="button" onclick="buildSubmission()">Build my submission</button>
-            <button class="button light-button" type="button" onclick="copySubmission()">Copy submission</button>
-            <button class="button ghost-button" type="button" onclick="window.print()">Print / Save as PDF</button>
-          </div>
-
-          <h3 style="margin-top:24px;">Submission box</h3>
-          <div class="submission-output" id="submissionOutput" aria-live="polite">
+<label class="form-label" for="reflection">Which sentence-boundary problem is hardest for you to recognize, and what will you look for next time?</label>
+<textarea id="reflection" placeholder="Write a brief reflection."></textarea>
+<div class="action-row">
+<button class="button primary" onclick="buildSubmission()" type="button">Build my submission</button>
+<button class="button light-button" onclick="copySubmission()" type="button">Copy submission</button>
+<button class="button ghost-button" onclick="prepPrint()" type="button">Print / Save as PDF</button>
+</div>
+<h3 style="margin-top:24px;">Submission box</h3>
+<div aria-live="polite" class="submission-output" id="submissionOutput">
             Your completed submission will appear here.
           </div>
-        </section>
-      </main>
-    </div>
-
-    <footer>
+</section>
+</main>
+</div>
+<section aria-label="Printable submission worksheet" class="print-worksheet" id="printWorksheet">
+<div class="print-header">
+<p class="print-kicker">Grammar Readiness Lab</p>
+<h1>Building Complete Sentences</h1>
+<div class="student-line">
+<span><strong>Name:</strong> ______________________________</span>
+<span><strong>Date:</strong> __________________</span>
+</div>
+</div>
+<section class="print-part">
+<h2>Part 1: Sentence Classification</h2>
+<div id="printClassifications"></div>
+</section>
+<section class="print-part">
+<h2>Part 2: Choosing the Clearest Fix</h2>
+<div class="print-response">
+<h3>Meaning Practice 1</h3>
+<p><strong>Selected answer:</strong> <span id="printMeaning1"></span></p>
+<p><strong>Explanation:</strong></p>
+<div class="lined-response" id="printWhy1"></div>
+</div>
+<div class="print-response">
+<h3>Meaning Practice 2</h3>
+<p><strong>Selected answer:</strong> <span id="printMeaning2"></span></p>
+<p><strong>Explanation:</strong></p>
+<div class="lined-response" id="printWhy2"></div>
+</div>
+</section>
+<section class="print-part">
+<h2>Part 3: Revised Paragraph</h2>
+<div class="print-paragraph" id="printRevisedParagraph"></div>
+</section>
+<section class="print-part">
+<h2>Changes I Made</h2>
+<div class="lined-response" id="printRevisionExplanation"></div>
+</section>
+<section class="print-part">
+<h2>Reflection</h2>
+<div class="lined-response" id="printReflection"></div>
+</section>
+<section class="print-part optional-print" id="printOwnSection">
+<h2>Optional Paragraph from My Own Writing</h2>
+<div class="print-paragraph" id="printOwnParagraph"></div>
+</section>
+</section><footer>
       This page is a practice tool. It gives coaching feedback, but your own thinking is still part of the revision process.
     </footer>
-  </div>
-
-  <script>
+</div>
+<script>
     const completed = new Set();
 
     function markComplete(step) {
@@ -889,6 +1045,55 @@ ${reflection || "Not completed"}`;
     }, { threshold: .35 });
 
     document.querySelectorAll(".activity-step").forEach(section => observer.observe(section));
-  </script>
+  
+
+    function textOrBlank(value) {
+      return value && value.trim() ? value.trim() : "";
+    }
+
+    function answerLabel(value) {
+      const labels = {
+        a: "A",
+        b: "B",
+        c: "C",
+        complete: "Complete sentence",
+        fragment: "Fragment",
+        comma: "Comma splice",
+        fused: "Fused sentence"
+      };
+      return labels[value] || "Not answered";
+    }
+
+    function populatePrintWorksheet() {
+      const classifications = document.getElementById("printClassifications");
+      classifications.innerHTML = "";
+
+      for (let n = 1; n <= 4; n++) {
+        const row = document.createElement("div");
+        row.className = "classification-row";
+        row.innerHTML = `<strong>Sentence ${n}</strong><span>${answerLabel(selected(`class${n}`))}</span>`;
+        classifications.appendChild(row);
+      }
+
+      document.getElementById("printMeaning1").textContent = answerLabel(selected("meaning1"));
+      document.getElementById("printMeaning2").textContent = answerLabel(selected("meaning2"));
+      document.getElementById("printWhy1").textContent = textOrBlank(document.getElementById("why1").value);
+      document.getElementById("printWhy2").textContent = textOrBlank(document.getElementById("why2").value);
+      document.getElementById("printRevisedParagraph").textContent = textOrBlank(document.getElementById("revisedParagraph").value);
+      document.getElementById("printRevisionExplanation").textContent = textOrBlank(document.getElementById("revisionExplanation").value);
+      document.getElementById("printReflection").textContent = textOrBlank(document.getElementById("reflection").value);
+
+      const own = textOrBlank(document.getElementById("ownParagraph").value);
+      document.getElementById("printOwnParagraph").textContent = own;
+      document.getElementById("printOwnSection").classList.toggle("empty", !own);
+    }
+
+    function prepPrint() {
+      populatePrintWorksheet();
+      window.print();
+    }
+
+    window.addEventListener("beforeprint", populatePrintWorksheet);
+</script>
 </body>
 </html>
